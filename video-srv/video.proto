@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package video;
+option go_package="./video";
+
+message Association {
+  map<string,string> association =1;
+}
+message Sku {
+  string skuId =1;
+  string spuId =2;
+  string skuName =3;
+  float Price =4;
+  int64 stock =5;
+  Association association =6;
+}
+message Spu {
+  string spuId =1;
+  string SpuName =2;
+  int64 status =3;
+  repeated Sku skuList =4;
+}
+message SpuRequest {
+  Spu spu =1;
+}
+
+message SpuResponse {
+  int64 spiId = 1;
+}
+
+service Video {
+  rpc Spu(SpuRequest) returns(SpuResponse);
+}
